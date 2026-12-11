@@ -9,6 +9,7 @@ dotenv.config();
 import auth from './api/auth.js';
 import bugReports from './api/bug-reports.js';
 import changePassword from './api/change-password.js';
+import importSubmissions from './api/import-submissions.js';
 import parentInvites from './api/parent-invites.js';
 import staffUsers from './api/staff-users.js';
 import submissions from './api/submissions.js';
@@ -21,6 +22,7 @@ const routes = {
   '/api/auth': auth,
   '/api/bug-reports': bugReports,
   '/api/change-password': changePassword,
+  '/api/import-submissions': importSubmissions,
   '/api/parent-invites': parentInvites,
   '/api/staff-users': staffUsers,
   '/api/submissions': submissions,
