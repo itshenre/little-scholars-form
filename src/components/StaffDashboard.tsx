@@ -797,6 +797,34 @@ export function StaffDashboard({
     document.body.removeChild(link);
   };
 
+  // JSON Export
+  const exportToJSON = () => {
+    if (submissions.length === 0) {
+      alert('No submissions to export');
+      return;
+    }
+
+    const jsonData = submissions.map(sub => ({
+      id: sub._id,
+      submittedAt: sub.createdAt,
+      status: sub.status,
+      childName: sub.childName || '',
+      parentName: sub.parentName || '',
+      parentEmail: sub.parentEmail || '',
+      parentPhone: sub.parentPhone || '',
+      intakeConductedBy: sub.intakeConductedBy || '',
+      formData: sub.formData || {},
+    }));
+
+    const jsonContent = JSON.stringify(jsonData, null, 2);
+    const link = document.createElement('a');
+    link.setAttribute('href', `data:text/json;charset=utf-8,${encodeURIComponent(jsonContent)}`);
+    link.setAttribute('download', `Little_Scholars_Intakes_${new Date().toISOString().split('T')[0]}.json`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   // ─────────────────────────────────────────────────────────────────────────────
   // 1. Staff Login Screen (Email + Password)
   // ─────────────────────────────────────────────────────────────────────────────
@@ -1093,6 +1121,18 @@ export function StaffDashboard({
                     >
                       <Download className="w-3.5 h-3.5 text-emerald-600" />
                       <span>Export Submissions (CSV)</span>
+                    </button>
+
+                    {/* Export Submissions to JSON */}
+                    <button
+                      onClick={() => {
+                        setIsSettingsMenuOpen(false);
+                        exportToJSON();
+                      }}
+                      className="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center space-x-2 transition"
+                    >
+                      <Download className="w-3.5 h-3.5 text-blue-600" />
+                      <span>Export Submissions (JSON)</span>
                     </button>
 
                     {/* Change Password */}
