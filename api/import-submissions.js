@@ -8,13 +8,9 @@ export default async function handler(req, res) {
   }
 
   try {
-    // Require staff authentication
-    await requireStaff(req, res);
-    const user = req.user;
-
-    if (!user) {
-      return res.status(401).json({ error: 'Unauthorized' });
-    }
+    // Require admin authentication
+    const user = await requireStaff(req, res, ['admin']);
+    if (!user) return;
 
     // Validate required fields
     const { childName, parentName, parentEmail, parentPhone, intakeConductedBy, formData, submittedAt } = req.body;
