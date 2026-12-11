@@ -1,17 +1,17 @@
 import { useState, useEffect, useMemo } from 'react';
 import logo from '../assets/logo.png';
-import { 
-  Search, 
-  Lock, 
-  Download, 
-  RefreshCw, 
-  Printer, 
-  Eye, 
-  User as UserIcon, 
-  FileText, 
-  X, 
-  LogOut, 
-  CheckCircle2, 
+import {
+  Search,
+  Lock,
+  Download,
+  RefreshCw,
+  Printer,
+  Eye,
+  User as UserIcon,
+  FileText,
+  X,
+  LogOut,
+  CheckCircle2,
   AlertCircle,
   Users,
   Plus,
@@ -28,7 +28,8 @@ import {
   ChevronDown,
   Mail,
   Pencil,
-  History
+  History,
+  Upload
 } from 'lucide-react';
 import { AbaInterviewView } from './AbaInterviewView';
 import { signOut } from '../lib/session';
@@ -36,6 +37,7 @@ import { AvailabilityView } from './AvailabilityView';
 import { AppFooter } from './AppFooter';
 import { BugReportModal } from './BugReportModal';
 import { FeaturesPage } from './pages/FeaturesPage';
+import { ImportSubmissionsModal } from './ImportSubmissionsModal';
 
 export interface StaffUser {
   _id?: string;
@@ -161,6 +163,7 @@ export function StaffDashboard({
   const [activeModalTab, setActiveModalTab] = useState<ModalTab>('all');
   const [isBugModalOpen, setIsBugModalOpen] = useState(false);
   const [showFeaturesPage, setShowFeaturesPage] = useState(false);
+  const [isImportModalOpen, setIsImportModalOpen] = useState(false);
 
   // Internal Notes input state
   const [newNoteText, setNewNoteText] = useState('');
@@ -1065,6 +1068,20 @@ export function StaffDashboard({
                       <FileText className="w-3.5 h-3.5 text-blue-600" />
                       <span>Features</span>
                     </button>
+
+                    {/* Import Legacy Submissions (Admins only) */}
+                    {currentUser.role === 'admin' && (
+                      <button
+                        onClick={() => {
+                          setIsSettingsMenuOpen(false);
+                          setIsImportModalOpen(true);
+                        }}
+                        className="w-full text-left px-3.5 py-2 hover:bg-slate-50 text-slate-700 flex items-center space-x-2 transition"
+                      >
+                        <Upload className="w-3.5 h-3.5 text-purple-600" />
+                        <span>Import Submissions</span>
+                      </button>
+                    )}
 
                     {/* Export Submissions to CSV */}
                     <button
@@ -2930,6 +2947,13 @@ export function StaffDashboard({
         onClose={() => setIsBugModalOpen(false)}
         userRole={currentUser.role as 'staff' | 'parent'}
         userName={currentUser.name}
+      />
+
+      {/* Import Submissions Modal */}
+      <ImportSubmissionsModal
+        isOpen={isImportModalOpen}
+        onClose={() => setIsImportModalOpen(false)}
+        onImportComplete={fetchSubmissions}
       />
     </div>
   );
