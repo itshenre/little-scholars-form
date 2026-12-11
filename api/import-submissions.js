@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     }
 
     // Validate required fields
-    const { childName, parentName, parentEmail, parentPhone, intakeConductedBy, formData } = req.body;
+    const { childName, parentName, parentEmail, parentPhone, intakeConductedBy, formData, submittedAt } = req.body;
 
     if (!childName || !parentName || !parentEmail || !formData) {
       return res.status(400).json({
@@ -40,18 +40,18 @@ export default async function handler(req, res) {
       });
     }
 
-    // Create new submission
+    // Create new submission - preserve original dates and parent info
     const submission = new Submission({
       childName,
       parentName,
       parentEmail,
       parentPhone: parentPhone || '',
-      intakeConductedBy,
-      intakeStaffEmail: user.email || '',
-      intakeStaffRole: user.role || 'staff',
+      intakeConductedBy: intakeConductedBy || parentName, // Keep original parent name
+      intakeStaffEmail: '', // No staff email since parent submitted
+      intakeStaffRole: 'parent', // Keep as parent submission
       status: 'new',
       formData,
-      submittedAt: new Date(),
+      submittedAt: submittedAt ? new Date(submittedAt) : new Date(), // Preserve original date if provided
       version: 1,
     });
 

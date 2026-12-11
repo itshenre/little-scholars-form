@@ -517,11 +517,6 @@ export function StaffDashboard({
       sessionStorage.setItem('ls_staff_user', JSON.stringify(loggedUser));
       setEmailInput('');
       setPasswordInput('');
-
-      // If user must change password on first login
-      if (loggedUser.mustChangePassword) {
-        setIsChangePasswordOpen(true);
-      }
     } catch (err: any) {
       setAuthError(err.message || 'Invalid email or password.');
     } finally {
